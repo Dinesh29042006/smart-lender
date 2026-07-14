@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Loan Eligibility Prediction{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <span class="hero-eyebrow">Loan Eligibility Prediction System</span>
+    <h1>Read every application like a ledger, decide in seconds.</h1>
+    <p class="lede">Smart Lender scores applicants on income, credit history, and
+      loan terms using a trained classification model, so credit officers can
+      fast-track low-risk applications and flag high-risk ones before funds move.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('predict_form') }}">New Application</a>
+      <a class="btn btn-ghost" href="#pipeline">How it works</a>
+    </div>
+  </div>
+  <div class="stamp-preview">
+    <span>SMART&nbsp;LENDER<br>MODEL&nbsp;VERIFIED</span>
+  </div>
+</section>
+
+<div class="ledger">
+  <h2>Model Ledger — Accuracy by Algorithm</h2>
+  <div class="ledger-head">
+    <span>#</span><span>Model</span><span>Train</span><span>Test</span>
+  </div>
+  <div class="ledger-table">
+    {% for name, r in results.results.items() %}
+    <div class="ledger-row {% if name == results.best_model %}best{% endif %}">
+      <span class="idx">{{ "%02d"|format(loop.index) }}</span>
+      <span class="name">{{ name }}</span>
+      <span class="metric">{{ r.train_accuracy }}%</span>
+      <span class="metric">{{ r.test_accuracy }}%</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section" id="pipeline">
+  <h2 class="title">From raw application to decision</h2>
+  <p class="sub">Every applicant is passed through the same six-stage pipeline
+    used to train the model, so predictions stay consistent with how the
+    system was validated.</p>
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <span class="num">01</span>
+      <h3>Intake</h3>
+      <p>Gender, marital status, dependents, education, employment, and property area.</p>
+    </div>
+    <div class="pipeline-step">
+      <span class="num">02</span>
+      <h3>Clean</h3>
+      <p>Missing numeric fields filled with the mean, missing categories filled with the mode.</p>
+    </div>
+    <div class="pipeline-step">
+      <span class="num">03</span>
+      <h3>Encode</h3>
+      <p>Categorical fields converted to numbers using the same encoders as training.</p>
+    </div>
+    <div class="pipeline-step">
+      <span class="num">04</span>
+      <h3>Score</h3>
+      <p>The best-performing model — {{ results.best_model }} — returns an approval likelihood.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="title">Built for credit teams</h2>
+  <p class="sub">Three ways loan officers use Smart Lender day to day.</p>
+  <div class="pipeline">
+    <div class="pipeline-step">
+      <span class="num">A</span>
+      <h3>Fast-track approval</h3>
+      <p>Salaried applicants with clean credit history clear review without manual sign-off.</p>
+    </div>
+    <div class="pipeline-step">
+      <span class="num">B</span>
+      <h3>High-risk detection</h3>
+      <p>Irregular income or no credit history triggers a flag for manual document verification.</p>
+    </div>
+    <div class="pipeline-step">
+      <span class="num">C</span>
+      <h3>Batch evaluation</h3>
+      <p>Analysts run high volumes of applicants through the same model during peak periods.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

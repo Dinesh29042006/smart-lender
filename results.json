@@ -1,0 +1,21 @@
+{
+  "results": {
+    "Decision Tree": {
+      "train_accuracy": 89.6,
+      "test_accuracy": 87.0
+    },
+    "Random Forest": {
+      "train_accuracy": 91.9,
+      "test_accuracy": 86.2
+    },
+    "KNN": {
+      "train_accuracy": 83.1,
+      "test_accuracy": 83.7
+    },
+    "XGBoost (fallback: GradientBoosting)": {
+      "train_accuracy": 96.5,
+      "test_accuracy": 84.6
+    }
+  },
+  "best_model": "Decision Tree"
+}
