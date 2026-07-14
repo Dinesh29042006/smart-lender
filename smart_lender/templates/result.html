@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Result — Smart Lender{% endblock %}
+{% block content %}
+<div class="result-wrap">
+  <div class="stamp {% if not approved %}declined{% endif %}">
+    <div>
+      <div class="verdict">{{ "APPROVED" if approved else "DECLINED" }}</div>
+      <div class="sub">SMART LENDER · MODEL VERIFIED</div>
+    </div>
+  </div>
+
+  <div class="result-detail">
+    <h2>{{ "This applicant is predicted to repay." if approved else "This applicant is predicted to default." }}</h2>
+    <p class="confidence">
+      {% if confidence %}Model confidence: {{ confidence }}%.{% endif %}
+      Scored using {{ best_model }}, the best-performing model on file.
+    </p>
+
+    <div class="detail-table">
+      <div class="detail-row"><span class="k">Gender</span><span class="v">{{ applicant.Gender }}</span></div>
+      <div class="detail-row"><span class="k">Marital Status</span><span class="v">{{ "Married" if applicant.Married == "Yes" else "Single" }}</span></div>
+      <div class="detail-row"><span class="k">Dependents</span><span class="v">{{ applicant.Dependents }}</span></div>
+      <div class="detail-row"><span class="k">Education</span><span class="v">{{ applicant.Education }}</span></div>
+      <div class="detail-row"><span class="k">Employment</span><span class="v">{{ "Self-Employed" if applicant.Self_Employed == "Yes" else "Salaried" }}</span></div>
+      <div class="detail-row"><span class="k">Property Area</span><span class="v">{{ applicant.Property_Area }}</span></div>
+      <div class="detail-row"><span class="k">Applicant Income</span><span class="v">{{ applicant.ApplicantIncome|int }}</span></div>
+      <div class="detail-row"><span class="k">Co-applicant Income</span><span class="v">{{ applicant.CoapplicantIncome|int }}</span></div>
+      <div class="detail-row"><span class="k">Loan Amount</span><span class="v">{{ applicant.LoanAmount|int }}</span></div>
+      <div class="detail-row"><span class="k">Loan Term</span><span class="v">{{ applicant.Loan_Amount_Term|int }} days</span></div>
+      <div class="detail-row"><span class="k">Credit History</span><span class="v">{{ "Good" if applicant.Credit_History == 1 else "Poor" }}</span></div>
+    </div>
+
+    <div class="result-actions">
+      <a class="btn btn-primary" href="{{ url_for('predict_form') }}">Score another applicant</a>
+      <a class="btn btn-ghost" href="{{ url_for('home') }}">Back to ledger</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
